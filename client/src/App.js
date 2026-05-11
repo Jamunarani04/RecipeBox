@@ -10,9 +10,12 @@ function App() {
   const [search, setSearch] = useState("");
   const [editId, setEditId] = useState(null);
 
+  // ✅ Backend URL
+  const API_URL = "https://recipebox-server.onrender.com";
+
   // fetch recipes
   const getRecipes = async () => {
-    const res = await fetch("http://localhost:5000/recipes");
+    const res = await fetch(`${API_URL}/recipes`);
     const data = await res.json();
     setRecipes(data);
   };
@@ -25,7 +28,7 @@ function App() {
   const addRecipe = async () => {
     if (editId) {
       // update
-      await fetch(`http://localhost:5000/update/${editId}`, {
+      await fetch(`${API_URL}/update/${editId}`, {
         method: "PUT",
         headers: {
           "Content-Type": "application/json",
@@ -41,7 +44,7 @@ function App() {
       setEditId(null);
     } else {
       // add
-      await fetch("http://localhost:5000/add", {
+      await fetch(`${API_URL}/add`, {
         method: "POST",
         headers: {
           "Content-Type": "application/json",
@@ -65,7 +68,7 @@ function App() {
 
   // delete recipe
   const deleteRecipe = async (id) => {
-    await fetch(`http://localhost:5000/delete/${id}`, {
+    await fetch(`${API_URL}/delete/${id}`, {
       method: "DELETE",
     });
 
